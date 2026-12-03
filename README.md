@@ -4,11 +4,24 @@
 
 | If you are… | Start here | Try this |
 | --- | --- | --- |
-| A shopper or merchant | [Try the local consumer demo](#setup-and-usage) | Walk through a fictional basket and confirmation. |
+| A shopper or merchant | [Inspect a sample receipt](#a-tee-purchase-in-demo-usd) | Walk through a fictional basket and confirmation. |
 | A developer | [Inspect the demo checks](tests/demo.test.cjs) | Follow the journal entries and duplicate-confirmation behavior. |
 | A wallet builder | [Explore wallet connection](https://github.com/jonathanbabec5-hash/potify-glp-wallet-connect) | Review the separate balance-reading component and mock tests. |
 
 [Complete repository directory tree](docs/DIRECTORY.md)
+
+## A tee purchase in demo USD
+
+After a fictional $12 send, the [demo fixture](tests/demo.test.cjs) buys one POTIFY Field Tee. Its shop price is $28.00 with USD selected.
+
+| Receipt line | Amount |
+| --- | ---: |
+| Shopper balance before purchase | $113.00 |
+| Consumer journal entry | −$28.00 USD |
+| Demo merchant journal entry | +$28.00 USD |
+| Shopper balance after purchase | $85.00 |
+
+The two journal entries sum to **$0.00**. Confirming the finished purchase again leaves the balance at **$85.00** and the purchase count at **one**. To try the keypad and shop yourself, follow the [local setup](#setup-and-usage).
 
 ## Which balance did the receipt change?
 

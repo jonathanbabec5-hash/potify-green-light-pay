@@ -14,6 +14,16 @@ click({action:'send'});value('recipient','$friend');click({action:'review-send'}
 click({action:'confirm-payment'});assert.equal(s().balances.USD,'11300');assert.equal(s().events[0].label,'$friend');
 click({action:'confirm-payment'});assert.equal(s().events.length,1,'duplicate payment must not post');
 click({page:'shop'});click({buy:'tee'});click({action:'confirm-payment'});assert.equal(s().balances.USD,'8500');assert.equal(s().events.length,2);
+const purchase = s().journal[0];
+assert.equal(purchase.asset, 'USD');
+assert.deepEqual(purchase.entries, [
+  {account:'consumer', delta:'-2800'},
+  {account:'demo_merchant', delta:'2800'}
+]);
+click({action:'confirm-payment'});
+assert.equal(s().balances.USD, '8500');
+assert.equal(s().events.filter(event=>event.kind==='purchase').length, 1);
+assert.equal(s().journal.filter(entry=>entry.id===purchase.id).length, 1);
 click({action:'fund'});value('fund-amount','2500');value('fund-method','Apple Pay');click({action:'confirm-fund'});assert.equal(s().balances.USD,'11000');
 assert.ok(s().journal.every(j=>j.entries.reduce((a,b)=>a+BigInt(b.delta),0n)===0n));
 click({action:'scan'});value('qr-code','bad');nodes['form-error']={textContent:''};click({action:'read-qr'});assert.match(nodes['form-error'].textContent,/Only the sample/);
